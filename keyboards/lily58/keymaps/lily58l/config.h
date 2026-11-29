@@ -39,5 +39,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #endif
 
 // If you are using an Elite C rev3 on the slave side, uncomment the lines below:
-// #define SPLIT_USB_DETECT
+#    define SPLIT_USB_DETECT
 // #define NO_USB_STARTUP_CHECK
+#define VIAL_KEYBOARD_UID {0x4C, 0x69, 0x6C, 0x79, 0x35, 0x38, 0x4C, 0x01}
+#define VIAL_UNLOCK_COMBO_ROWS { 0, 0 }
+#define VIAL_UNLOCK_COMBO_COLS { 0, 1 }
