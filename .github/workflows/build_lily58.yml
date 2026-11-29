@@ -1,0 +1,21 @@
+name: Build Lily58L Vial
+on:
+  push:
+    branches: [ vial ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/qmk/qmk_cli:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Compile Lily58L
+        run: make lily58/light:lily58l
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: lily58_light_vial
+          path: .build/*.hex
